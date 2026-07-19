@@ -8,11 +8,11 @@ Mechanical source for the 0.68 m, 7.1 kg, 24-DoF
 - `full_robot_assembly.step`: complete robot assembly in neutral pose, stored
   with Git LFS.
 
-The repository is a release preview. Editable native part sources, print-ready
-exports, assembly instructions, and a reviewed bill of materials still need to
-be added before the hardware release is complete. The software repository
-already contains the simulation meshes required for MuJoCo training and
-evaluation.
+The STEP assembly is publicly available. Editable native part sources,
+print-ready exports, assembly instructions, and a reviewed bill of materials
+still need to be added before the hardware release is complete. The software
+repository already contains the simulation meshes required for MuJoCo training
+and evaluation.
 
 ## Opening the assembly
 
@@ -26,8 +26,6 @@ cd swenoid_cad
 git lfs pull
 ```
 
-## License status
+## License
 
-No hardware license has been selected yet. Until a `LICENSE` file is added, no
-permission to reproduce, modify, or redistribute these CAD files is granted.
-The repository will remain private until that release decision is made.
+The CAD assembly is released under the [MIT License](LICENSE).
