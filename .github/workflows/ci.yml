@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cad-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository and LFS objects
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          lfs: true
+      - name: Verify license and CAD source
+        run: |
+          test -s LICENSE
+          git lfs fsck
+          git lfs ls-files --name-only | grep -Fx full_robot_assembly.step
+          head -n 1 full_robot_assembly.step | grep -Fx 'ISO-10303-21;'
